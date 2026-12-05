@@ -620,7 +620,7 @@ async function autoDemoFill(){
     const sym=document.getElementById('strategySymbol');
     if(sym)sym.value='600036';
     await fetchDailyData();
-    await runBatchStrategy();
+    await runBatchStrategy(true);
     if(dailyOhlcv.length){ try{resetDailyAnim()}catch(e){} }
   }catch(e){ console.warn('[demo] auto fill failed',e); }
   finally{ window.__demoReady=true; }
@@ -1482,11 +1482,12 @@ function renderDemoBatch(){
   renderStrategyList();
 }
 
-async function runBatchStrategy(){
+async function runBatchStrategy(silent){
   if(!dailyOhlcv.length){await fetchDailyData();if(!dailyOhlcv.length)return;}
   if(!DS_KEY){
     let auto=false; try{auto=sessionStorage.getItem('dq_auto_demo')==='1';}catch(e){}
-    if(!auto) openApiSettings();
+    /* 首屏自动铺演示时不要弹 API 弹窗挡住画面；手动点按钮且无 Key 时才提示填写 */
+    if(!auto && !silent) openApiSettings();
     renderDemoBatch();
     return;
   }
