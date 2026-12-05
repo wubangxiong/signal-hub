@@ -623,7 +623,48 @@ async function autoDemoFill(){
     await runBatchStrategy(true);
     if(dailyOhlcv.length){ try{resetDailyAnim()}catch(e){} }
   }catch(e){ console.warn('[demo] auto fill failed',e); }
-  finally{ window.__demoReady=true; }
+  finally{ window.__demoReady=true; maybeSelfSwarm(); }
+}
+
+// ==================== 页面内自动重演（在线/下载版也能看动画） ====================
+const SWARM_PLAYED='swarm_demo_played';
+function swarmShouldPlay(){
+  let qs=null; try{ qs=new URLSearchParams(location.search); }catch(e){}
+  if(qs&&qs.get('rebuild')==='1')return true;      // 手动强制播放
+  if(qs&&qs.has('auto'))return false;              // 本地演示驱动会自己触发，避免重复
+  if(typeof DS_KEY!=='undefined'&&DS_KEY)return false; // 已填 Key 的真实用户不打扰
+  try{ if(sessionStorage.getItem(SWARM_PLAYED)==='1')return false; }catch(e){}
+  return true;
+}
+function buildMediaShot(){
+  try{
+    const w=innerWidth,h=innerHeight;
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    const g=c.getContext('2d');
+    let bg=getComputedStyle(document.body).backgroundColor;
+    if(!bg||bg==='rgba(0, 0, 0, 0)')bg='#05070d';
+    g.fillStyle=bg;g.fillRect(0,0,w,h);
+    document.querySelectorAll('canvas').forEach(cv=>{
+      try{
+        const r=cv.getBoundingClientRect();
+        if(r.width>1&&r.height>1&&r.bottom>0&&r.top<h)g.drawImage(cv,r.left,r.top,r.width,r.height);
+      }catch(e){}
+    });
+    return c.toDataURL('image/png');
+  }catch(e){ return null; }
+}
+function maybeSelfSwarm(){
+  if(!swarmShouldPlay())return;
+  setTimeout(()=>{
+    if(window.__swarmRebuild)return;
+    try{ sessionStorage.setItem(SWARM_PLAYED,'1'); }catch(e){}
+    const shot=buildMediaShot();
+    if(shot)window.__swarmShot=shot;
+    const s=document.createElement('script');
+    s.src='assets/swarm.js';
+    s.onerror=()=>console.warn('[swarm] 重演脚本加载失败');
+    document.head.appendChild(s);
+  },2400);
 }
 
 function watchSwarmDone(){
