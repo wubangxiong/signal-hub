@@ -776,7 +776,8 @@ const FALLBACK_EVENTS=[
 let DS_KEY = localStorage.getItem('ds_api_key') || '';
 
 async function fetchDanmakuEvents(){
-  if(!ensureApiKey()){ danmakuEvents=[...FALLBACK_EVENTS]; initDanmaku(); return; }
+  /* 未填 Key 时直接用内置演示事件，不自动弹设置弹窗（用户可点右下角「⚙ API 设置」随时配置） */
+  if(!DS_KEY){ danmakuEvents=[...FALLBACK_EVENTS]; initDanmaku(); return; }
   try{
     const resp=await fetch('https://api.deepseek.com/v1/chat/completions',{
       method:'POST',
