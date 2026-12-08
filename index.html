@@ -402,15 +402,26 @@ body{
 /* ==================== WECHAT CONTACT ==================== */
 .wx-card{ width:400px; padding:26px 28px 20px; border-color:rgba(7,193,96,.42);
   box-shadow:0 0 40px rgba(7,193,96,.18), 0 0 80px rgba(88,166,255,.10); }
-.wx-qrbox{ width:210px; margin:2px auto 18px; padding:10px; border-radius:12px; background:#fff; position:relative; }
-.wx-qr{ display:block; width:190px; height:190px; }
-.wx-qrtip{ position:absolute; left:50%; bottom:-13px; transform:translateX(-50%); white-space:nowrap;
-  background:#07c160; color:#fff; font-size:11px; font-weight:700; padding:4px 12px; border-radius:999px; letter-spacing:1px; }
+.wx-qrrow{ display:flex; justify-content:center; align-items:stretch; gap:12px; margin:8px auto 12px; }
+.wx-qrbox{ position:relative; width:min(190px,46vw); margin:0; padding:0; border-radius:16px; background:transparent; }
+.wx-qr{ display:block; width:100%; height:auto; border-radius:16px; }
+.wx-probox{ position:relative; width:min(165px,40vw); border-radius:16px; overflow:hidden; }
+.wx-probox img{ display:block; width:100%; height:100%; object-fit:contain; }
+.wx-protip{ position:absolute; left:50%; transform:translateX(-50%); bottom:10px; white-space:nowrap; background:linear-gradient(90deg,#12b7f5,#0a84ff); color:#fff; font-size:11px; font-weight:700; padding:4px 12px; border-radius:999px; box-shadow:0 3px 10px rgba(0,0,0,.35); }
+.wx-qrtip{ position:relative; display:table; margin:9px auto 0; white-space:nowrap;
+  background:linear-gradient(90deg,#12b7f5,#0a84ff); color:#fff; font-size:11px; font-weight:700; padding:4px 12px; border-radius:999px; letter-spacing:1px; }
 .wx-trust div{ display:flex; gap:8px; font-size:11.5px; line-height:2; color:var(--text2); }
 .wx-trust b{ color:#07c160; }
 .wx-ok{ width:100%; margin-top:14px; background:#07c160; color:#04170b; border:none; border-radius:8px;
   padding:10px; font-size:13px; font-weight:800; letter-spacing:2px; cursor:pointer; transition:.25s; }
 .wx-ok:hover{ box-shadow:0 0 16px rgba(7,193,96,.55); }
+.wx-links{ display:flex; flex-direction:column; gap:7px; margin:0 0 10px; }
+.wx-link{ display:flex; align-items:center; justify-content:center; gap:5px; padding:9px; border-radius:8px;
+  font-size:12px; font-weight:700; letter-spacing:.5px; text-decoration:none; transition:.25s; }
+.wx-link.primary{ color:#fff; background:linear-gradient(100deg,#12b7f5,#0a84ff); }
+.wx-link.primary:hover{ box-shadow:0 0 16px rgba(18,183,245,.5); transform:translateY(-1px); }
+.wx-link.ghost{ color:var(--text2); background:rgba(255,255,255,.05); border:1px solid var(--border); }
+.wx-link.ghost:hover{ color:var(--text); border-color:rgba(18,183,245,.45); }
 .wx-risk{ margin-top:12px; font-size:10.5px; line-height:1.8; color:var(--dim); text-align:center; }
 .dq-wxfloat{ position:fixed; right:16px; bottom:62px; z-index:9000; display:flex; align-items:center; gap:5px;
   padding:8px 13px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:700; letter-spacing:1px;
@@ -467,14 +478,23 @@ body{
     <button class="contact-close" onclick="closeContactModal()">×</button>
     <div class="contact-title">量化交流</div>
     <div class="contact-sub">策略研究 · 回测方法 · 使用问题</div>
-    <div class="wx-qrbox">
-      <img class="wx-qr" src="assets/wechat-qr.png" alt="微信二维码" width="190" height="190">
-      <div class="wx-qrtip">微信扫码 · 技术交流</div>
+    <div class="wx-qrrow">
+      <div class="wx-qrbox">
+        <img class="wx-qr" src="assets/wechat-qr.png" alt="QQ群二维码" width="190" height="190">
+        <div class="wx-qrtip">QQ扫码 · WGG股票量化VIP群</div>
+      </div>
+      <div class="wx-probox">
+        <img src="assets/pro-software.jpg" alt="本人自制实战专业量化软件">
+        <span class="wx-protip">本人自制实战专业量化软件</span>
+      </div>
+    </div>
+    <div class="wx-links">
+      <a class="wx-link primary" href="https://www.vwxm.com/links/4DE75AB2" target="_blank" rel="noopener">专业软件体验 →</a>
     </div>
     <div class="wx-trust">
       <div><b>✓</b><span>开源代码可查，回测过程可复现</span></div>
       <div><b>✓</b><span>可交流策略研究与回测方法（历史案例，仅供研究）</span></div>
-      <div><b>✓</b><span>如后续提供投顾类服务，由持牌机构在合规前提下开展</span></div>
+      <div><b>✓</b><span>如后续提供投顾类服务，由持牌方在合规前提下开展</span></div>
     </div>
     <button class="wx-ok" onclick="closeContactModal()">先看 Demo →</button>
     <div class="wx-risk">本项目为开源技术演示，不构成荐股；如需投顾类服务请核验对方持牌资质。本页面不构成任何投资建议，历史回测不代表未来收益，市场有风险。</div>
@@ -483,7 +503,7 @@ body{
 
 <!-- API SETTINGS -->
 <button class="api-float-btn" onclick="openApiSettings()">⚙ API 设置</button>
-<button class="dq-wxfloat" onclick="showContactModal()">📈 专业机构</button>
+<button class="dq-wxfloat" onclick="showContactModal()">📈 专业量化</button>
 <div id="apiModal">
   <div class="contact-card">
     <button class="contact-close" onclick="closeApiSettings()">×</button>
@@ -602,7 +622,7 @@ function showContactModal(){
   if(m)m.classList.add('show');
   try{ sessionStorage.setItem(CONTACT_FLAG,'1'); }catch(e){}
 }
-// 每次会话首次进入才自动弹；之后靠右下角「📈 专业机构」按钮打开
+// 每次会话首次进入才自动弹；之后靠右下角「📈 专业量化」按钮打开
 function openContactOnce(){
   let shown=false;
   try{ shown=sessionStorage.getItem(CONTACT_FLAG)==='1'; }catch(e){}
